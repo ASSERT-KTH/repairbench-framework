@@ -187,7 +187,7 @@ def extract_single_function(bug: Bug) -> Optional[Tuple[str, str]]:
         lines_args = " ".join([f"--lines {line}" for line in modified_buggy_lines])
         run = subprocess.run(
             f'docker run --rm --volume ".:/elleelleaime" --volume "{buggy_file_path.parent.absolute()}:{buggy_file_path.parent.absolute()}" --workdir "/elleelleaime"'
-            + f" openjdk:11 java -jar extractor.jar -i {buggy_file_path.absolute()} {lines_args}",
+            + f" eclipse-temurin:11-jdk java -jar extractor.jar -i {buggy_file_path.absolute()} {lines_args}",
             shell=True,
             capture_output=True,
         )
@@ -200,7 +200,7 @@ def extract_single_function(bug: Bug) -> Optional[Tuple[str, str]]:
         lines_args = " ".join([f"--lines {line}" for line in modified_fixed_lines])
         run = subprocess.run(
             f'docker run --rm --volume ".:/elleelleaime" --volume "{fixed_file_path.parent.absolute()}:{fixed_file_path.parent.absolute()}" --workdir "/elleelleaime"'
-            + f" openjdk:11 java -jar extractor.jar -i {fixed_file_path.absolute()} {lines_args}",
+            + f" eclipse-temurin:11-jdk java -jar extractor.jar -i {fixed_file_path.absolute()} {lines_args}",
             shell=True,
             capture_output=True,
         )
@@ -297,7 +297,7 @@ def extract_failing_test_cases(bug: RichBug) -> dict[str, str]:
             # Run code extractor for the failing test case
             run = subprocess.run(
                 f'docker run --rm --volume ".:/elleelleaime" --volume "{test_class_path.parent.absolute()}:{test_class_path.parent.absolute()}" --workdir "/elleelleaime"'
-                + f" openjdk:11 java -jar extractor.jar -i {test_class_path.absolute()} --method {method_name}",
+                + f" eclipse-temurin:11-jdk java -jar extractor.jar -i {test_class_path.absolute()} --method {method_name}",
                 shell=True,
                 capture_output=True,
             )
